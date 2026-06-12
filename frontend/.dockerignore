@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-ssr
+.env
+.env.*
+*.local
+*.log
+
+# Regenerated during the build.
+src/routeTree.gen.ts
+
+.git
+Dockerfile
+.dockerignore

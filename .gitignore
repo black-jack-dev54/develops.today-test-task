@@ -1,0 +1,38 @@
+# ───── Dependencies ─────
+node_modules/
+
+# ───── Build output ─────
+dist/
+dist-ssr/
+build/
+coverage/
+*.tsbuildinfo
+
+# ───── Environment (keep the example files) ─────
+.env
+.env.*
+!.env.example
+
+# ───── Logs ─────
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ───── Prisma / SQLite — never commit the local database ─────
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# ───── TanStack Router generated route tree ─────
+routeTree.gen.ts
+
+# ───── Editor / OS noise ─────
+.DS_Store
+Thumbs.db
+.idea/
+*.local
+
+# ───── Claude local settings ─────
+.claude/settings.local.json

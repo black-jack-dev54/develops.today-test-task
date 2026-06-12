@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+:root {
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --elevated: #f6f8fa;
+  --line: #e6e9ee;
+  --ink: #0d1116;
+  --muted: #5b6675;
+}
+
+.dark {
+  --canvas: #0a0d12;
+  --surface: #141922;
+  --elevated: #1c2330;
+  --line: #2a3340;
+  --ink: #eaeff6;
+  --muted: #93a0b2;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+}
+
+
+@theme {
+
+  --color-brand-50: #fff4ee;
+  --color-brand-100: #ffe6d5;
+  --color-brand-200: #ffc9aa;
+  --color-brand-300: #ffa674;
+  --color-brand-400: #ff7e3d;
+  --color-brand-500: #ff5d00;
+  --color-brand-600: #e64f00;
+  --color-brand-700: #bf4200;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Maven Pro', system-ui, sans-serif;
+
+  --radius-card: 1rem;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-screen bg-canvas text-ink antialiased;
+    font-family: var(--font-sans);
+    font-size: 16px;
+  }
+
+  @media (min-width: 1024px) {
+    body {
+      font-size: 17px;
+    }
+  }
+
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    @apply tracking-tight;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500/45;
+  }
+
+  ::selection {
+    background: var(--color-brand-500);
+    color: #fff;
+  }
+}

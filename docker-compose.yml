@@ -1,0 +1,45 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    image: quiz-builder-backend
+    environment:
+      NODE_ENV: production
+      PORT: "4000"
+      # SQLite file lives on the named volume below, so data survives restarts.
+      DATABASE_URL: "file:/data/dev.db"
+      # Seed sample data on first boot only (guarded by a marker on the volume).
+      SEED_ON_START: "true"
+    volumes:
+      - quiz-db:/data
+    ports:
+      - "4000:4000"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://localhost:4000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Browser hits /api on the frontend origin; nginx proxies it to backend.
+        VITE_API_URL: /api
+    image: quiz-builder-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  # Persists the SQLite database (dev.db) outside the container lifecycle.
+  quiz-db:
